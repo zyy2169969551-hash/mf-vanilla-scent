@@ -1,20 +1,31 @@
-"""Luxury Vanilla Coffee Room Scent Recipe — entry for make.fun.
+"""Luxury vanilla-coffee room scent recipe."""
 
-Writes the entry to output/entry.txt and prints it.
-"""
+ENTRY = (
+    "Simmer 500ml water with 2 tbsp crushed coffee beans, 1 split vanilla "
+    "pod (or 1 tsp vanilla extract), 1 cinnamon stick and 2 strips of "
+    "orange peel for 20 minutes on the lowest heat. Strain into a heatproof "
+    "bowl; set it where warm air moves. The room smells like a five-star "
+    "hotel lobby that serves espresso—warm vanilla first, coffee underneath, "
+    "a whisper of citrus keeping it expensive, never sweet."
+)
 
-import os
 
-ENTRY = """Luxury Vanilla-Coffee Simmer Pot
-Ingredients: 750ml water; 3 tbsp whole coffee beans, lightly cracked; 1 vanilla pod, split (or 2 tsp vanilla extract); 1 cinnamon stick; 2 tbsp brown sugar; 1 strip orange peel; 1 pinch sea salt.
-Method: Add everything except vanilla extract to a small saucepan. Bring just to a bare simmer—never a rolling boil—then lower to the gentlest heat for 45-60 minutes, topping up with hot water every 20 minutes so the pan never runs dry. Stir in extract in the last 5 minutes if using it.
-Pro tip: keep the lid half-on and a window cracked; the scent should feel like a hotel lobby, not a candle shop. Cool, strain, refrigerate, and re-simmer once within 24 hours; discard after that."""
+def validate(entry: str) -> str:
+    for token in ("500ml", "2 tbsp", "20 minutes"):
+        if token not in entry:
+            raise SystemExit(f"missing exact quantity: {token}")
+    if "skin" in entry.lower():
+        raise SystemExit("room scent only")
+    return entry
 
 
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
